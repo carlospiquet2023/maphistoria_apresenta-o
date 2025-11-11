@@ -1,0 +1,239 @@
+/*
+==========================================================================
+🖥️ OTIMIZAÇÕES PARA DESKTOP - MAPA HISTÓRICO DO RIO DE JANEIRO
+==========================================================================
+
+📝 DESCRIÇÃO:
+   Melhorias específicas para visualização em desktop/telas grandes
+   Foco em usabilidade e estética profissional
+
+👨‍💻 AUTOR: Carlos Antonio de Oliveira Piquet
+📅 ATUALIZAÇÃO: Novembro 2024
+⚖️ COPYRIGHT: © 2024 - Todos os direitos reservados
+
+==========================================================================
+*/
+
+/* ===== MELHORIAS DO CONTAINER DO MAPA ===== */
+@media (min-width: 1024px) {
+    
+    /* Container principal do mapa com bordas e sombras elegantes */
+    #map {
+        border-radius: 12px;
+        box-shadow: 
+            0 10px 40px rgba(0, 0, 0, 0.3),
+            0 2px 8px rgba(0, 0, 0, 0.2),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        position: relative;
+        /* Garantir que o mapa preencha todo o espaço disponível */
+        min-height: calc(100vh - 140px);
+    }
+    
+    /* Adicionar borda dourada sutil ao container do mapa */
+    #map::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 2px solid rgba(255, 215, 0, 0.15);
+        border-radius: 12px;
+        pointer-events: none;
+        z-index: 1000;
+    }
+    
+    /* Melhorias nos controles do Leaflet */
+    .leaflet-control-zoom {
+        border: 2px solid rgba(255, 215, 0, 0.3) !important;
+        border-radius: 8px !important;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+        background: rgba(15, 15, 35, 0.85) !important;
+    }
+    
+    .leaflet-control-zoom a {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #FFD700 !important;
+        font-size: 20px !important;
+        font-weight: bold !important;
+        border: none !important;
+        transition: all 0.3s ease !important;
+        width: 36px !important;
+        height: 36px !important;
+        line-height: 36px !important;
+    }
+    
+    .leaflet-control-zoom a:hover {
+        background: rgba(255, 215, 0, 0.2) !important;
+        color: #FFF !important;
+        transform: scale(1.1);
+    }
+    
+    .leaflet-control-zoom-in {
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2) !important;
+    }
+    
+    /* Melhorias nos popups para desktop */
+    .leaflet-popup-content-wrapper {
+        border-radius: 14px !important;
+        padding: 0 !important;
+        max-width: 380px !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: 
+            0 20px 60px rgba(0, 0, 0, 0.6),
+            0 8px 24px rgba(0, 0, 0, 0.4),
+            0 0 40px rgba(255, 215, 0, 0.15) !important;
+    }
+    
+    .leaflet-popup-content {
+        margin: 0 !important;
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+    }
+    
+    /* Container do popup com glassmorphism aprimorado */
+    .popup-container {
+        background: rgba(15, 15, 35, 0.8) !important;
+        -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+        backdrop-filter: blur(25px) saturate(200%) !important;
+        border: 2px solid rgba(255, 215, 0, 0.7) !important;
+        max-width: 360px;
+    }
+    
+    .popup-container:hover {
+        background: rgba(15, 15, 35, 0.85) !important;
+        border-color: rgba(255, 215, 0, 0.9) !important;
+        box-shadow: 
+            0 12px 48px rgba(0, 0, 0, 0.6),
+            0 0 50px rgba(255, 215, 0, 0.25),
+            inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+    }
+    
+    /* Ponta do popup com glassmorphism */
+    .leaflet-popup-tip {
+        background: rgba(15, 15, 35, 0.8) !important;
+        -webkit-backdrop-filter: blur(25px) !important;
+        backdrop-filter: blur(25px) !important;
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.5) !important;
+    }
+    
+    /* Ocultar botão de fechar padrão do Leaflet */
+    .leaflet-popup-close-button {
+        display: none !important;
+    }
+    
+    /* Animação suave ao abrir popup */
+    .leaflet-popup {
+        animation: popupFadeIn 0.3s ease-out;
+    }
+    
+    @keyframes popupFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    /* Melhorias nos marcadores */
+    .marcador-container {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    
+    .marcador-container:hover {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+    }
+    
+    .marcador-conteudo {
+        transition: all 0.3s ease;
+    }
+    
+    .marcador-container:hover .marcador-conteudo {
+        transform: rotate(360deg);
+        box-shadow: 0 4px 16px rgba(255, 215, 0, 0.5) !important;
+    }
+    
+    /* Melhorias na atribuição do mapa */
+    .leaflet-control-attribution {
+        background: rgba(15, 15, 35, 0.8) !important;
+        color: rgba(255, 255, 255, 0.7) !important;
+        border-radius: 4px 0 0 0 !important;
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+        border-top: 1px solid rgba(255, 215, 0, 0.2) !important;
+        border-left: 1px solid rgba(255, 215, 0, 0.2) !important;
+    }
+    
+    .leaflet-control-attribution a {
+        color: #FFD700 !important;
+        transition: color 0.2s ease;
+    }
+    
+    .leaflet-control-attribution a:hover {
+        color: #FFF !important;
+    }
+    
+    /* Container principal com espaçamento otimizado */
+    .main-content {
+        padding: 20px;
+        margin-top: 70px;
+    }
+    
+    /* Efeito de brilho sutil nas bordas do mapa */
+    #map::after {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+            45deg,
+            transparent 0%,
+            rgba(255, 215, 0, 0.1) 25%,
+            transparent 50%,
+            rgba(255, 215, 0, 0.1) 75%,
+            transparent 100%
+        );
+        border-radius: 12px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: 999;
+    }
+    
+    #map:hover::after {
+        opacity: 1;
+    }
+}
+
+/* ===== ULTRA WIDE (2K/4K) ===== */
+@media (min-width: 1920px) {
+    #map {
+        border-radius: 16px;
+        min-height: calc(100vh - 160px);
+    }
+    
+    .leaflet-popup-content-wrapper {
+        max-width: 500px !important;
+    }
+    
+    .leaflet-popup-content {
+        font-size: 16px !important;
+    }
+    
+    .leaflet-control-zoom a {
+        width: 42px !important;
+        height: 42px !important;
+        line-height: 42px !important;
+        font-size: 22px !important;
+    }
+}

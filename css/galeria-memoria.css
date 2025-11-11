@@ -1,0 +1,611 @@
+/*
+==========================================================================
+� GALERIA IMPERIAL DE MEMÓRIAS - RIO DE JANEIRO
+==========================================================================
+
+📝 DESCRIÇÃO:
+   Galeria de fotos estilo imperial para memórias históricas
+   do Centro do Rio de Janeiro - Tema Real e Majestoso
+
+🎨 ESTILO:
+   - Layout imperial com ornamentos dourados
+   - Cores da realeza (dourado, roxo, creme)
+   - Molduras ornamentadas estilo século XIX
+   - Elegância e pompa da corte imperial
+
+👨‍💻 AUTOR: Carlos A O Piquet
+📅 DATA: 2025
+
+==========================================================================
+*/
+
+/* ===== VARIÁVEIS IMPERIAIS ===== */
+:root {
+    --imperial-gold: #D4AF37;
+    --imperial-gold-dark: #B8941F;
+    --imperial-gold-light: #F4D03F;
+    --royal-purple: #6B2C91;
+    --royal-purple-dark: #4A1D64;
+    --royal-blue: #1E3A8A;
+    --cream: #FEF3E2;
+    --dark-brown: #3E2723;
+    --burgundy: #7C2D12;
+    --ivory: #FFFFF0;
+}
+
+/* ===== RESET E BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', 'Georgia', serif;
+    background: 
+        linear-gradient(135deg, rgba(107, 44, 145, 0.95) 0%, rgba(30, 58, 138, 0.95) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23000" width="100" height="100"/><path d="M50 20 L55 35 L70 35 L58 45 L63 60 L50 50 L37 60 L42 45 L30 35 L45 35 Z" fill="%23D4AF37" opacity="0.05"/></svg>');
+    background-attachment: fixed;
+    background-size: cover, 100px 100px;
+    color: var(--cream);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Textura de pergaminho overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(212, 175, 55, 0.03) 2px,
+            rgba(212, 175, 55, 0.03) 4px
+        );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ===== CABEÇALHO IMPERIAL ===== */
+.gallery-header {
+    background: linear-gradient(135deg, 
+        rgba(254, 243, 226, 0.98) 0%, 
+        rgba(255, 255, 240, 0.95) 100%);
+    border: 4px solid var(--imperial-gold);
+    border-radius: 20px;
+    margin: 2rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 
+        0 8px 32px rgba(212, 175, 55, 0.4),
+        inset 0 0 60px rgba(212, 175, 55, 0.1);
+    position: relative;
+    z-index: 2;
+}
+
+/* Coroa imperial no topo */
+.gallery-header::before {
+    content: '👑';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4rem;
+    filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.6));
+}
+
+/* Ornamentos nos cantos */
+.gallery-header::after {
+    content: '◆';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--imperial-gold);
+    opacity: 0.4;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.gallery-title {
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: var(--imperial-gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.gallery-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    color: var(--dark-brown);
+    font-style: italic;
+    font-weight: 500;
+}
+
+.back-to-map {
+    background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-gold-dark) 100%);
+    border: 3px solid var(--imperial-gold-light);
+    color: var(--dark-brown);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 
+        0 4px 15px rgba(212, 175, 55, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.back-to-map:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 8px 25px rgba(212, 175, 55, 0.6),
+        0 0 30px rgba(212, 175, 55, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-color: var(--imperial-gold-light);
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.gallery-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+/* ===== GRID DE FOTOS ===== */
+.photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    justify-items: center;
+}
+
+/* ===== CARDS DAS FOTOS ===== */
+.photo-card {
+    perspective: 1000px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.photo-card:hover {
+    transform: scale(1.08);
+}
+
+.photo-frame {
+    background: linear-gradient(135deg, var(--cream) 0%, #FFFFFF 100%);
+    border: 4px double var(--imperial-gold);
+    border-radius: 2px;
+    padding: 20px;
+    box-shadow: 
+        0 10px 30px rgba(107, 44, 145, 0.2),
+        0 4px 12px rgba(212, 175, 55, 0.15),
+        inset 0 0 0 2px var(--imperial-gold-light);
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: all 0.5s ease;
+    max-width: 320px;
+    width: 100%;
+}
+
+.photo-frame::before {
+    content: '✦';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 1rem;
+    color: var(--imperial-gold);
+    opacity: 0.6;
+}
+
+.photo-frame::after {
+    content: '✦';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 1rem;
+    color: var(--imperial-gold);
+    opacity: 0.6;
+}
+
+.photo-frame:hover {
+    box-shadow: 
+        0 20px 50px rgba(107, 44, 145, 0.3),
+        0 8px 20px rgba(212, 175, 55, 0.25),
+        0 0 40px rgba(212, 175, 55, 0.3),
+        inset 0 0 0 2px var(--imperial-gold);
+    transform: translateY(-8px);
+}
+
+.photo-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border: 2px solid var(--imperial-gold-dark);
+    filter: contrast(1.05) brightness(1.02);
+    transition: all 0.4s ease;
+}
+
+.photo-card:hover .photo-img {
+    filter: contrast(1.15) brightness(1.08);
+    border-color: var(--imperial-gold);
+}
+
+/* ===== OVERLAY DE INFORMAÇÕES ===== */
+.photo-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: linear-gradient(to top, 
+        rgba(107, 44, 145, 0.95), 
+        rgba(62, 39, 35, 0.85),
+        transparent);
+    color: var(--cream);
+    padding: 25px 20px 20px;
+    border-radius: 0;
+    border-top: 2px solid var(--imperial-gold);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.photo-card:hover .photo-overlay {
+    opacity: 1;
+}
+
+.photo-info h3 {
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--imperial-gold);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.photo-info p {
+    font-size: 0.95rem;
+    opacity: 0.95;
+    font-weight: 400;
+    color: var(--cream);
+    font-style: italic;
+}
+
+/* ===== MODAL PARA VISUALIZAÇÃO EXPANDIDA ===== */
+.photo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(107, 44, 145, 0.95) 0%, 
+        rgba(30, 58, 138, 0.95) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 2rem;
+}
+
+.modal-content {
+    position: relative;
+    max-width: 85%;
+    max-height: 85%;
+    background: linear-gradient(135deg, var(--cream) 0%, #FFFFFF 100%);
+    border: 5px double var(--imperial-gold);
+    border-radius: 4px;
+    padding: 30px;
+    box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(212, 175, 55, 0.4),
+        inset 0 0 0 3px var(--imperial-gold-light);
+}
+
+.modal-content::before {
+    content: '◆ ✦ ◆';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    color: var(--imperial-gold);
+    letter-spacing: 10px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 35px;
+    cursor: pointer;
+    color: var(--imperial-gold);
+    z-index: 10001;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dark-brown) 0%, rgba(62, 39, 35, 0.8) 100%);
+    border: 2px solid var(--imperial-gold);
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-gold-dark) 100%);
+    color: var(--dark-brown);
+    transform: rotate(90deg);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+}
+
+.modal-img {
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    object-fit: contain;
+    border: 3px solid var(--imperial-gold-dark);
+    border-radius: 2px;
+    margin-bottom: 20px;
+}
+
+.modal-info {
+    text-align: center;
+    padding: 15px;
+    border-top: 2px solid var(--imperial-gold);
+}
+
+.modal-info h3 {
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--royal-purple);
+    margin-bottom: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.modal-info p {
+    color: var(--dark-brown);
+    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* ===== RODAPÉ IMPERIAL ===== */
+.gallery-footer {
+    background: linear-gradient(135deg, 
+        var(--royal-purple) 0%, 
+        var(--dark-brown) 50%,
+        var(--royal-blue) 100%);
+    color: var(--cream);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 5rem;
+    border-top: 5px double var(--imperial-gold);
+    position: relative;
+}
+
+.gallery-footer::before {
+    content: '◆ ❧ ◆';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: var(--imperial-gold);
+    background: var(--cream);
+    padding: 0 20px;
+    letter-spacing: 15px;
+}
+
+.footer-content p {
+    margin-bottom: 0.8rem;
+    opacity: 0.95;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--cream);
+}
+
+.footer-content p:last-child {
+    margin-bottom: 0;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    opacity: 0.8;
+    font-style: italic;
+    border-top: 2px solid var(--imperial-gold);
+    padding-top: 1rem;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .gallery-title {
+        font-size: 2.5rem;
+    }
+    
+    .photos-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+    
+    .gallery-container {
+        padding: 3rem 1.5rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .gallery-header {
+        padding: 2rem 1rem;
+    }
+    
+    .gallery-title {
+        font-size: 2rem;
+    }
+    
+    .gallery-subtitle {
+        font-size: 1rem;
+    }
+    
+    .photos-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .gallery-container {
+        padding: 2rem 1rem;
+    }
+    
+    .photo-frame {
+        max-width: 100%;
+    }
+    
+    .photo-img {
+        height: 200px;
+    }
+    
+    .modal-content {
+        max-width: 95%;
+        max-height: 90%;
+        margin: 1rem;
+    }
+    
+    .modal-img {
+        max-height: 50vh;
+    }
+}
+
+/* Mobile pequeno */
+@media (max-width: 480px) {
+    .gallery-title {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+    
+    .photos-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .photo-img {
+        height: 200px;
+    }
+    
+    .gallery-container {
+        padding: 1.5rem 1rem;
+    }
+    
+    .back-to-map {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+    }
+    
+    .photo-info h3 {
+        font-size: 1rem;
+    }
+    
+    .photo-info p {
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== ANIMAÇÕES IMPERIAIS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes goldShimmer {
+    0%, 100% {
+        box-shadow: 
+            0 10px 30px rgba(107, 44, 145, 0.2),
+            0 4px 12px rgba(212, 175, 55, 0.15),
+            inset 0 0 0 2px var(--imperial-gold-light);
+    }
+    50% {
+        box-shadow: 
+            0 10px 30px rgba(107, 44, 145, 0.3),
+            0 4px 12px rgba(212, 175, 55, 0.3),
+            inset 0 0 0 2px var(--imperial-gold),
+            0 0 25px rgba(212, 175, 55, 0.2);
+    }
+}
+
+.photo-card {
+    animation: fadeInUp 0.7s ease-out;
+}
+
+.photo-card:nth-child(even) {
+    animation-delay: 0.15s;
+}
+
+.photo-card:nth-child(3n) {
+    animation-delay: 0.3s;
+}
+
+.photo-frame:hover {
+    animation: goldShimmer 2s ease-in-out infinite;
+}
+
+
+/* ===== TEXTO DESTACADO COM ORNAMENTO IMPERIAL ===== */
+.gallery-title::after {
+    content: '❧';
+    display: block;
+    width: 100%;
+    font-size: 2rem;
+    color: var(--imperial-gold);
+    margin: 15px auto 0;
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* ===== LOADING STATE ===== */
+.photo-img {
+    background: linear-gradient(45deg, var(--cream) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--cream) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, var(--cream) 75%), 
+                linear-gradient(-45deg, transparent 75%, var(--cream) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.photo-img[src] {
+    background: none;
+}

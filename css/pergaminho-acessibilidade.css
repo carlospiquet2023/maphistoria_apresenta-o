@@ -1,0 +1,774 @@
+/*
+==========================================================================
+📜 CENTRAL DE ACESSIBILIDADE - ESTILO PERGAMINHO IMPERIAL
+==========================================================================
+Design inspirado nos documentos imperiais brasileiros do século XIX
+Cursor em forma de pena imperial
+==========================================================================
+*/
+
+/* ===== CURSOR DE PENA IMPERIAL ===== */
+/* Cursor padrão para o hub */
+.accessibility-hub {
+    cursor: default;
+}
+
+/* Cursor de pena apenas para áreas de fundo não interativas */
+.accessibility-panel::before,
+.accessibility-panel::after,
+.panel-header::before,
+.panel-header::after {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23654321" d="M21.71 2.29a1 1 0 0 0-1.42 0L3 19.59V21h1.41l17.3-17.29a1 1 0 0 0 0-1.42zM6.41 19H5v-1.41L16.17 6.41l1.41 1.42L6.41 19z"/><path fill="%23654321" opacity="0.3" d="M17 7l-2-2 3-3 2 2z"/></svg>'), auto;
+}
+
+/* Cursor de pena para textos e labels (estilo documento) */
+.panel-title,
+.section-heading,
+.control-label,
+.control-desc,
+.panel-hint,
+.size-indicator,
+.speed-value {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="%23654321" d="M21.71 2.29a1 1 0 0 0-1.42 0L3 19.59V21h1.41l17.3-17.29a1 1 0 0 0 0-1.42zM6.41 19H5v-1.41L16.17 6.41l1.41 1.42L6.41 19z"/><path fill="%23654321" opacity="0.3" d="M17 7l-2-2 3-3 2 2z"/></svg>'), text;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Cursor padrão para checkboxes e inputs (permitir seleção) */
+.premium-toggle input,
+.speed-control input[type="range"] {
+    cursor: pointer;
+}
+
+/* Container do painel com efeito de documento */
+.accessibility-panel {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="%23654321" d="M21.71 2.29a1 1 0 0 0-1.42 0L3 19.59V21h1.41l17.3-17.29a1 1 0 0 0 0-1.42zM6.41 19H5v-1.41L16.17 6.41l1.41 1.42L6.41 19z"/><path fill="%23654321" opacity="0.3" d="M17 7l-2-2 3-3 2 2z"/></svg>'), default;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.accessibility-hub {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* ===== BOTÃO PRINCIPAL - SEM LABEL ===== */
+.accessibility-trigger {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    
+    /* Gradiente metálico dourado imperial */
+    background: 
+        radial-gradient(circle at 30% 30%, #fff8e7 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(139, 90, 43, 0.3) 0%, transparent 50%),
+        linear-gradient(145deg, #f4e4c1 0%, #d4af37 50%, #b8860b 100%);
+    
+    /* Sombras múltiplas para efeito 3D de metal polido */
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+        0 0 0 2px #8b6914,
+        0 0 0 4px rgba(244, 228, 193, 0.5),
+        0 0 12px rgba(212, 175, 55, 0.3);
+    
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10002;
+    outline: none;
+}
+
+/* Efeito de brilho metálico */
+.accessibility-trigger::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.accessibility-trigger:hover::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 50%);
+}
+
+/* Anel decorativo */
+.trigger-ring {
+    position: absolute;
+    inset: -8px;
+    border: 2px solid rgba(244, 228, 193, 0.4);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.accessibility-trigger:hover .trigger-ring {
+    opacity: 1;
+    inset: -5px;
+    border-color: rgba(244, 228, 193, 0.8);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+/* Pulso dourado sutil */
+.trigger-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(212, 175, 55, 0.6);
+    animation: imperialPulse 2s ease-in-out infinite;
+}
+
+@keyframes imperialPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 0.2; }
+}
+
+/* Ícone centralizado */
+.trigger-icon {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #4a3410;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Label OCULTO */
+.trigger-label {
+    display: none !important;
+}
+
+/* Estados interativos */
+.accessibility-trigger:hover {
+    transform: translateY(-2px);
+    background: 
+        radial-gradient(circle at 30% 30%, #fff8e7 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(139, 90, 43, 0.4) 0%, transparent 50%),
+        linear-gradient(145deg, #f4e4c1 0%, #d4af37 50%, #b8860b 100%);
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.5),
+        inset 0 2px 6px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.4),
+        0 0 0 2px #8b6914,
+        0 0 0 4px rgba(244, 228, 193, 0.6),
+        0 0 16px rgba(212, 175, 55, 0.4);
+}
+
+.accessibility-trigger:hover .trigger-icon {
+    transform: scale(1.05);
+    color: #3a2808;
+}
+
+.accessibility-trigger:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        inset 0 3px 6px rgba(0, 0, 0, 0.4),
+        inset 0 -1px 3px rgba(255, 255, 255, 0.2),
+        0 0 0 2px #6d5a1e;
+    background: linear-gradient(145deg, #b8860b 0%, #8b6914 100%);
+}
+
+/* Estado expandido */
+.accessibility-trigger[aria-expanded="true"] {
+    background: 
+        radial-gradient(circle at 30% 30%, #fff8e7 0%, transparent 50%),
+        linear-gradient(145deg, #f4e4c1 0%, #d4af37 100%);
+    box-shadow: 
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.4),
+        0 0 0 2px #8b6914,
+        0 0 0 4px rgba(212, 175, 55, 0.6),
+        0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.accessibility-trigger[aria-expanded="true"] .trigger-icon {
+    transform: rotate(90deg);
+    color: #3a2808;
+}
+
+/* ===== PAINEL PERGAMINHO IMPERIAL ===== */
+.accessibility-panel {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    max-height: 85vh;
+    
+    /* Cor de pergaminho antigo */
+    background: linear-gradient(to bottom, #f4e4c1 0%, #e8d4a8 50%, #f4e4c1 100%);
+    
+    /* Borda estilo documento imperial */
+    border: 3px solid #8b6914;
+    border-radius: 8px;
+    
+    /* Sombras profundas para efeito de papel sobreposto */
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5), 
+        inset 0 0 100px rgba(139, 105, 20, 0.1),
+        inset 0 0 30px rgba(139, 105, 20, 0.05);
+    
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10001;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Textura de papel antigo */
+.accessibility-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 105, 20, 0.03) 2px, rgba(139, 105, 20, 0.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 105, 20, 0.03) 2px, rgba(139, 105, 20, 0.03) 4px);
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Bordas decorativas ornamentais */
+.accessibility-panel::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px double #8b6914;
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.accessibility-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* ===== HEADER DO PERGAMINHO ===== */
+.panel-header {
+    padding: 20px 24px;
+    border-bottom: 2px solid rgba(139, 105, 20, 0.3);
+    background: linear-gradient(to bottom, rgba(139, 105, 20, 0.08), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-title i {
+    color: #8b6914;
+    font-size: 22px;
+}
+
+.panel-title h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #4a3410;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.panel-close {
+    background: rgba(139, 69, 19, 0.1);
+    border: 2px solid rgba(139, 69, 19, 0.3);
+    color: #8b4513;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.panel-close:hover {
+    background: rgba(139, 69, 19, 0.2);
+    border-color: #8b4513;
+    transform: scale(1.05);
+}
+
+.panel-close:active {
+    transform: scale(0.95);
+}
+
+.panel-close:focus {
+    outline: 2px solid #8b6914;
+    outline-offset: 2px;
+}
+
+/* ===== CONTEÚDO DO PERGAMINHO ===== */
+.panel-content {
+    padding: 20px 24px;
+    max-height: calc(85vh - 70px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Scrollbar estilo pergaminho */
+.panel-content::-webkit-scrollbar {
+    width: 10px;
+    cursor: pointer;
+}
+
+.panel-content::-webkit-scrollbar-track {
+    background: rgba(139, 105, 20, 0.1);
+    border-radius: 5px;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #8b6914, #654321);
+    border-radius: 5px;
+    border: 2px solid rgba(244, 228, 193, 0.5);
+    cursor: pointer;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #654321, #4a3410);
+    cursor: pointer;
+}
+
+/* ===== SEÇÕES DE CONTROLES ===== */
+.control-section {
+    margin-bottom: 24px;
+}
+
+.control-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #4a3410;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.section-heading i {
+    color: #8b6914;
+    font-size: 1rem;
+}
+
+/* ===== ITEM DE CONTROLE ===== */
+.control-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: rgba(139, 105, 20, 0.05);
+    border: 1px solid rgba(139, 105, 20, 0.15);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.control-item:last-child {
+    margin-bottom: 0;
+}
+
+.control-item:hover {
+    background: rgba(139, 105, 20, 0.1);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(139, 105, 20, 0.2);
+    border-color: rgba(139, 105, 20, 0.3);
+}
+
+.control-item.sub-item {
+    margin-left: 20px;
+    background: rgba(139, 105, 20, 0.03);
+    border-left: 3px solid rgba(139, 105, 20, 0.3);
+}
+
+.control-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.control-info i {
+    color: #8b6914;
+    font-size: 1.1rem;
+    min-width: 20px;
+}
+
+.control-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #4a3410;
+    font-family: 'Playfair Display', serif;
+}
+
+.control-desc {
+    font-size: 0.75rem;
+    color: #6b5430;
+    margin-top: 2px;
+}
+
+/* ===== TOGGLE IMPERIAL ===== */
+.premium-toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.premium-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    background: rgba(139, 105, 20, 0.2);
+    border: 1px solid rgba(139, 105, 20, 0.3);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #f4e4c1, #d4c4a1);
+    border: 1px solid #8b6914;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.premium-toggle input:checked + .toggle-slider {
+    background: linear-gradient(135deg, #8b6914, #654321);
+    border-color: #8b6914;
+}
+
+.premium-toggle input:checked + .toggle-slider::before {
+    transform: translateX(24px);
+    background: linear-gradient(135deg, #ffd700, #daa520);
+}
+
+.premium-toggle input:focus + .toggle-slider {
+    box-shadow: 0 0 0 4px rgba(139, 105, 20, 0.3);
+    outline: 2px solid #8b6914;
+}
+
+/* ===== CONTROLES DE TEXTO ===== */
+.text-size-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.size-btn {
+    background: rgba(139, 105, 20, 0.08);
+    border: 2px solid rgba(139, 105, 20, 0.3);
+    color: #8b6914;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.size-btn:hover {
+    background: rgba(139, 105, 20, 0.15);
+    border-color: #8b6914;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(139, 105, 20, 0.3);
+}
+
+.size-btn:active {
+    transform: scale(0.95);
+}
+
+.size-btn.reset {
+    border-color: rgba(139, 69, 19, 0.3);
+    color: #8b4513;
+}
+
+.size-btn.reset:hover {
+    background: rgba(139, 69, 19, 0.15);
+    border-color: #8b4513;
+}
+
+.size-indicator {
+    min-width: 50px;
+    text-align: center;
+    font-weight: 600;
+    color: #4a3410;
+    font-family: 'Playfair Display', serif;
+}
+
+/* ===== CONTROLE DE VELOCIDADE ===== */
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.speed-control input[type="range"] {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(139, 105, 20, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b6914, #654321);
+    border: 2px solid #f4e4c1;
+    box-shadow: 0 2px 6px rgba(139, 105, 20, 0.4);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 3px 10px rgba(139, 105, 20, 0.5);
+}
+
+.speed-control input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #f4e4c1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b6914, #654321);
+    box-shadow: 0 2px 6px rgba(139, 105, 20, 0.4);
+    cursor: pointer;
+}
+
+.speed-value {
+    min-width: 42px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4a3410;
+    padding: 3px 7px;
+    background: rgba(139, 105, 20, 0.1);
+    border-radius: 6px;
+    font-family: 'Playfair Display', serif;
+}
+
+/* ===== OPÇÕES DO LEITOR ===== */
+.reader-options {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(139, 105, 20, 0.3);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+        transform: translateY(0);
+    }
+}
+
+/* ===== BOTÃO DE RESET ===== */
+.reset-section {
+    padding-top: 12px;
+    border-top: 2px solid rgba(139, 105, 20, 0.3);
+}
+
+.reset-all-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(139, 69, 19, 0.05));
+    border: 2px solid rgba(139, 69, 19, 0.3);
+    border-radius: 10px;
+    color: #8b4513;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.reset-all-btn:hover {
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.2), rgba(139, 69, 19, 0.1));
+    border-color: #8b4513;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.3);
+}
+
+.reset-all-btn:active {
+    transform: translateY(0);
+}
+
+.reset-all-btn i {
+    font-size: 16px;
+}
+
+/* ===== DICA DE ATALHO ===== */
+.panel-hint {
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(139, 105, 20, 0.08);
+    border: 1px solid rgba(139, 105, 20, 0.2);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    color: #6b5430;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    justify-content: center;
+}
+
+.panel-hint i {
+    color: #8b6914;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.panel-hint kbd {
+    background: rgba(139, 105, 20, 0.15);
+    border: 1px solid rgba(139, 105, 20, 0.3);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #4a3410;
+    font-family: 'Playfair Display', serif;
+}
+
+/* ===== BACKDROP ===== */
+.accessibility-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(74, 52, 16, 0.6);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.accessibility-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ===== RESPONSIVIDADE MOBILE ===== */
+@media (max-width: 768px) {
+    .accessibility-trigger {
+        width: 56px;
+        height: 56px;
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .trigger-icon {
+        font-size: 24px;
+    }
+    
+    .accessibility-panel {
+        width: calc(100vw - 30px);
+        max-width: 360px;
+        max-height: 80vh;
+        right: 15px;
+        bottom: 80px;
+    }
+    
+    .panel-header {
+        padding: 16px 18px;
+    }
+    
+    .panel-title h3 {
+        font-size: 1rem;
+    }
+    
+    .panel-content {
+        padding: 16px 18px;
+        max-height: calc(80vh - 64px);
+    }
+}
+
+@media (max-width: 480px) {
+    .accessibility-trigger {
+        width: 52px;
+        height: 52px;
+    }
+    
+    .trigger-icon {
+        font-size: 22px;
+    }
+    
+    .accessibility-panel {
+        width: calc(100vw - 20px);
+        right: 10px;
+        bottom: 70px;
+    }
+}

@@ -1,0 +1,521 @@
+/*
+==========================================================================
+📱 CSS RESPONSIVO MOBILE - VISUAL DE APLICATIVO
+==========================================================================
+
+📝 DESCRIÇÃO:
+   Estilos responsivos aprimorados para transformar o site em um
+   aplicativo mobile com visual moderno e UX otimizada
+
+🎯 MELHORIAS:
+   - Layout em coluna no mobile
+   - Botões grandes e touch-friendly
+   - Menu hambúrguer aprimorado com animações
+   - Navegação simplificada
+   - Conteúdo centralizado
+   - Transições suaves
+   - Safe areas para dispositivos com notch
+
+👨‍💻 AUTOR: Carlos Antonio de Oliveira Piquet
+⚖️ COPYRIGHT: © 2024 - Todos os direitos reservados
+
+==========================================================================
+*/
+
+/* ===== MELHORIAS GERAIS MOBILE (0-900px) ===== */
+@media screen and (max-width: 900px) {
+    
+    /* === ANIMAÇÕES DO MENU HAMBÚRGUER === */
+    .hamburger-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hamburger-btn:hover {
+        background: var(--glass-bg-hover);
+        transform: scale(1.05);
+        border-color: var(--accent-400);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    
+    .hamburger-btn:active {
+        transform: scale(0.95);
+    }
+    
+    .hamburger-btn i {
+        font-size: 20px;
+        color: var(--accent-400);
+        transition: transform 0.3s ease;
+    }
+    
+    .hamburger-btn.active i {
+        transform: rotate(90deg);
+    }
+    
+    /* === DROPDOWN DO MENU MOBILE APRIMORADO === */
+    .mobile-menu-dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 280px;
+        max-width: 90vw;
+        background: var(--surface-darker);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        border-radius: 16px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 
+            0 20px 60px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(255, 215, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.95);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: var(--z-mobile-menu);
+        overflow: hidden;
+        padding: var(--space-2);
+    }
+    
+    .mobile-menu-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+    
+    /* === ITENS DO MENU MOBILE === */
+    .mobile-menu-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        width: 100%;
+        padding: var(--space-4);
+        margin-bottom: var(--space-2);
+        background: var(--glass-bg);
+        border: 1px solid transparent;
+        border-radius: 12px;
+        color: var(--neutral-100);
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: left;
+        white-space: nowrap;
+    }
+    
+    .mobile-menu-item:last-child {
+        margin-bottom: 0;
+    }
+    
+    .mobile-menu-item:hover,
+    .mobile-menu-item:focus {
+        background: var(--glass-bg-hover);
+        border-color: var(--accent-400);
+        transform: translateX(4px);
+        box-shadow: 0 4px 16px rgba(255, 215, 0, 0.2);
+    }
+    
+    .mobile-menu-item:active {
+        transform: translateX(2px) scale(0.98);
+    }
+    
+    .mobile-menu-item i {
+        font-size: 18px;
+        color: var(--accent-400);
+        min-width: 24px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+    
+    .mobile-menu-item:hover i {
+        transform: scale(1.2);
+    }
+    
+    /* === BOTÕES ESPECIAIS NO MENU === */
+    .mobile-btn-sala-aula {
+        background: linear-gradient(135deg, 
+            rgba(37, 99, 235, 0.2) 0%,
+            rgba(29, 78, 216, 0.2) 100%);
+        border-color: rgba(37, 99, 235, 0.3);
+    }
+    
+    .mobile-btn-sala-aula:hover {
+        background: linear-gradient(135deg, 
+            rgba(37, 99, 235, 0.3) 0%,
+            rgba(29, 78, 216, 0.3) 100%);
+        border-color: var(--primary-500);
+    }
+    
+    .mobile-btn-tour360 {
+        background: linear-gradient(135deg, 
+            rgba(245, 158, 11, 0.2) 0%,
+            rgba(217, 119, 6, 0.2) 100%);
+        border-color: rgba(245, 158, 11, 0.3);
+    }
+    
+    .mobile-btn-tour360:hover {
+        background: linear-gradient(135deg, 
+            rgba(245, 158, 11, 0.3) 0%,
+            rgba(217, 119, 6, 0.3) 100%);
+        border-color: var(--accent-500);
+    }
+    
+    /* === LAYOUT GERAL MOBILE === */
+    body {
+        overflow-x: hidden;
+    }
+    
+    .app-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 0;
+    }
+    
+    /* === HEADER MOBILE === */
+    .header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: var(--z-header);
+        padding: var(--space-3) var(--space-4);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .logo {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .logo-content h1 {
+        font-size: 18px;
+        line-height: 1.2;
+    }
+    
+    .logo-content p {
+        font-size: 12px;
+        opacity: 0.8;
+    }
+    
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    /* === SIDEBAR MOBILE (COMO OVERLAY) === */
+    .sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 60vh;
+        transform: translateY(0);
+        border-radius: 24px 24px 0 0;
+        border-top: 2px solid var(--accent-400);
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+        z-index: var(--z-sidebar);
+        overflow-y: auto;
+        padding: var(--space-6) var(--space-4);
+    }
+    
+    /* Indicador visual de arraste */
+    .sidebar::before {
+        content: '';
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 4px;
+        background: var(--glass-border);
+        border-radius: 2px;
+    }
+    
+    /* === CONTEÚDO DO MAPA === */
+    .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0;
+    }
+    
+    #map {
+        flex: 1;
+        min-height: 50vh;
+        border-radius: 0;
+    }
+    
+    /* === BOTÕES GRANDES E TOUCH-FRIENDLY === */
+    .btn,
+    .filter-btn {
+        min-height: 48px;
+        padding: var(--space-4) var(--space-5);
+        font-size: 16px;
+        border-radius: 12px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    .btn i,
+    .filter-btn i {
+        font-size: 20px;
+    }
+    
+    /* === CAMPOS DE BUSCA === */
+    .search-container {
+        margin-bottom: var(--space-4);
+    }
+    
+    .search-input {
+        min-height: 48px;
+        font-size: 16px;
+        padding: var(--space-4) var(--space-4) var(--space-4) 48px;
+        border-radius: 12px;
+    }
+    
+    .search-icon {
+        left: var(--space-4);
+        font-size: 18px;
+    }
+    
+    /* === SEÇÕES === */
+    .section {
+        margin-bottom: var(--space-6);
+    }
+    
+    .section-title {
+        font-size: 18px;
+        margin-bottom: var(--space-4);
+        padding-bottom: var(--space-3);
+    }
+    
+    /* === FILTROS EM COLUNA === */
+    .filters {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+    
+    .filter-btn {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    /* === LEGENDA === */
+    .legend {
+        padding: var(--space-4);
+    }
+    
+    .legend-item {
+        padding: var(--space-3);
+        font-size: 14px;
+    }
+    
+    /* === POPUPS DO MAPA === */
+    .leaflet-popup-content-wrapper {
+        border-radius: 16px;
+        max-width: 90vw;
+    }
+    
+    .leaflet-popup-content {
+        margin: var(--space-4);
+        font-size: 14px;
+    }
+    
+    /* === SCROLL SUAVE === */
+    /* -webkit-overflow-scrolling removido - obsoleto no iOS 13+ */
+    
+    /* === SAFE AREAS (NOTCH) === */
+    .header {
+        padding-top: max(var(--space-3), var(--safe-area-inset-top));
+        padding-left: max(var(--space-4), var(--safe-area-inset-left));
+        padding-right: max(var(--space-4), var(--safe-area-inset-right));
+    }
+    
+    .sidebar {
+        padding-bottom: max(var(--space-6), var(--safe-area-inset-bottom));
+    }
+}
+
+/* ===== MOBILE PEQUENO (0-600px) ===== */
+@media screen and (max-width: 600px) {
+    
+    .logo-content h1 {
+        font-size: 16px;
+    }
+    
+    .logo-content p {
+        font-size: 11px;
+    }
+    
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    
+    .mobile-menu-dropdown {
+        min-width: 260px;
+        right: var(--space-2);
+    }
+    
+    .mobile-menu-item {
+        padding: var(--space-3);
+        font-size: 15px;
+    }
+    
+    .sidebar {
+        max-height: 70vh;
+    }
+    
+    .section-title {
+        font-size: 16px;
+    }
+}
+
+/* ===== LANDSCAPE MOBILE ===== */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+    
+    .sidebar {
+        max-height: 80vh;
+    }
+    
+    .header {
+        padding: var(--space-2) var(--space-4);
+    }
+    
+    .logo-content h1 {
+        font-size: 16px;
+    }
+    
+    .logo-content p {
+        display: none;
+    }
+    
+    #map {
+        min-height: 40vh;
+    }
+}
+
+/* ===== TABLET (601px - 900px) ===== */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+    
+    .mobile-menu-dropdown {
+        min-width: 320px;
+    }
+    
+    .mobile-menu-item {
+        padding: var(--space-4) var(--space-5);
+        font-size: 16px;
+    }
+    
+    .sidebar {
+        max-height: 50vh;
+        padding: var(--space-8) var(--space-6);
+    }
+    
+    .logo-content h1 {
+        font-size: 20px;
+    }
+    
+    .logo-content p {
+        font-size: 13px;
+    }
+}
+
+/* ===== ANIMAÇÕES PERSONALIZADAS === */
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* === APLICAR ANIMAÇÕES === */
+.mobile-menu-dropdown.active {
+    animation: slideInFromTop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar {
+    animation: slideInFromBottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== MODO ESCURO APRIMORADO === */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --surface-darker: rgba(5, 5, 15, 0.98);
+    }
+}
+
+/* ===== ACESSIBILIDADE === */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== STANDALONE PWA === */
+@media all and (display-mode: standalone) {
+    .header {
+        padding-top: max(var(--space-4), var(--safe-area-inset-top));
+    }
+    
+    body {
+        /* Remove bounce effect no iOS PWA */
+        overscroll-behavior-y: none;
+    }
+    
+    /* Ajustes para iOS PWA */
+    /* -webkit-overflow-scrolling removido - obsoleto no iOS 13+ */
+}
+

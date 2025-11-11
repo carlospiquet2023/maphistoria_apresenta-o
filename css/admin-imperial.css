@@ -1,0 +1,840 @@
+/*
+==========================================================================
+👑 GABINETE IMPERIAL - SISTEMA DE GESTÃO ADMINISTRATIVA
+==========================================================================
+
+📝 DESCRIÇÃO:
+   Estilos para o sistema administrativo com tema do Império Brasileiro
+   Design inspirado na época imperial (1822-1889)
+
+🎨 PALETA IMPERIAL:
+   - Dourado Real: #D4AF37, #FFD700
+   - Verde Imperial: #006847
+   - Azul Real: #002F6C
+   - Bordô Nobre: #722F37
+
+👨‍💻 AUTOR: Carlos Antonio de Oliveira Piquet
+📅 CRIAÇÃO: Novembro 2024
+⚖️ COPYRIGHT: © 2024 - Todos os direitos reservados
+==========================================================================
+*/
+
+/* ===== VARIÁVEIS IMPERIAIS ===== */
+:root {
+    /* Cores Imperiais */
+    --imperial-gold: #D4AF37;
+    --imperial-gold-light: #FFD700;
+    --imperial-gold-dark: #B8921E;
+    --imperial-green: #006847;
+    --imperial-blue: #002F6C;
+    --imperial-bordeaux: #722F37;
+    
+    /* Tons de pergaminho */
+    --parchment-light: #F4ECD8;
+    --parchment: #E8DABB;
+    --parchment-dark: #D4C4A8;
+    
+    /* Tons escuros */
+    --dark-wood: #3E2723;
+    --dark-leather: #4E342E;
+    --dark-ink: #1A1A1A;
+    
+    /* Fontes Imperiais */
+    --font-imperial: 'Cinzel', serif;
+    --font-text: 'EB Garamond', serif;
+}
+
+/* ===== RESET E BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-text);
+    background: 
+        /* Textura de papel antigo */
+        linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%, rgba(212, 175, 55, 0.05) 100%),
+        /* Fundo base */
+        linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment) 100%);
+    min-height: 100vh;
+    color: var(--dark-ink);
+    overflow-x: hidden;
+}
+
+/* ===== OVERLAY DE AUTENTICAÇÃO ===== */
+.auth-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: 
+        /* Textura de livro */
+        repeating-linear-gradient(90deg, 
+            transparent 0px, 
+            rgba(139, 69, 19, 0.02) 1px, 
+            transparent 2px
+        ),
+        /* Gradiente principal */
+        radial-gradient(ellipse at center, 
+            rgba(244, 236, 216, 0.95) 0%, 
+            rgba(212, 196, 168, 0.98) 100%
+        ),
+        var(--dark-wood);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+/* Ornamentos de canto */
+.corner-ornament {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background-image: 
+        repeating-linear-gradient(45deg, 
+            var(--imperial-gold) 0px, 
+            var(--imperial-gold) 2px, 
+            transparent 2px, 
+            transparent 4px
+        );
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.corner-tl {
+    top: 0;
+    left: 0;
+    border-top: 4px solid var(--imperial-gold);
+    border-left: 4px solid var(--imperial-gold);
+}
+
+.corner-tr {
+    top: 0;
+    right: 0;
+    border-top: 4px solid var(--imperial-gold);
+    border-right: 4px solid var(--imperial-gold);
+}
+
+.corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom: 4px solid var(--imperial-gold);
+    border-left: 4px solid var(--imperial-gold);
+}
+
+.corner-br {
+    bottom: 0;
+    right: 0;
+    border-bottom: 4px solid var(--imperial-gold);
+    border-right: 4px solid var(--imperial-gold);
+}
+
+/* Container de autenticação */
+.auth-container {
+    background: 
+        /* Borda decorativa */
+        linear-gradient(white, white) padding-box,
+        linear-gradient(135deg, 
+            var(--imperial-gold-light) 0%, 
+            var(--imperial-gold) 50%, 
+            var(--imperial-gold-dark) 100%
+        ) border-box;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    padding: 50px 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 0 30px rgba(212, 175, 55, 0.1);
+    position: relative;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+/* Brasão Imperial */
+.imperial-seal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.seal-crown {
+    font-size: 40px;
+    color: var(--imperial-gold);
+    margin-bottom: -15px;
+    z-index: 2;
+    filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.5));
+}
+
+.seal-shield {
+    width: 100px;
+    height: 120px;
+    background: 
+        linear-gradient(135deg, 
+            var(--imperial-green) 0%, 
+            #008856 50%, 
+            var(--imperial-green) 100%
+        );
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--imperial-gold);
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.shield-content i {
+    font-size: 36px;
+    color: var(--imperial-gold-light);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Títulos */
+.auth-title {
+    font-family: var(--font-imperial);
+    font-size: 32px;
+    color: var(--imperial-blue);
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.3);
+}
+
+.auth-subtitle {
+    font-family: var(--font-text);
+    font-size: 16px;
+    color: var(--dark-leather);
+    text-align: center;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+/* Divisor decorativo */
+.auth-divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(
+        to right, 
+        transparent, 
+        var(--imperial-gold), 
+        transparent
+    );
+}
+
+.auth-divider::before {
+    left: 0;
+}
+
+.auth-divider::after {
+    right: 0;
+}
+
+.divider-ornament {
+    color: var(--imperial-gold);
+    font-size: 20px;
+    padding: 0 15px;
+    background: white;
+}
+
+/* Formulário */
+.auth-form {
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    font-family: var(--font-imperial);
+    font-size: 14px;
+    color: var(--imperial-blue);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.form-label i {
+    color: var(--imperial-gold);
+    margin-right: 8px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--parchment-dark);
+    border-radius: 6px;
+    font-family: var(--font-text);
+    font-size: 16px;
+    background: white;
+    color: var(--dark-ink);
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--imperial-gold);
+    box-shadow: 
+        0 0 0 3px rgba(212, 175, 55, 0.1),
+        0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+/* Botão Imperial */
+.btn-imperial {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, 
+        var(--imperial-green) 0%, 
+        #008856 50%, 
+        var(--imperial-green) 100%
+    );
+    color: white;
+    border: 2px solid var(--imperial-gold);
+    border-radius: 8px;
+    font-family: var(--font-imperial);
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 104, 71, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-imperial::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.btn-imperial:hover::before {
+    left: 100%;
+}
+
+.btn-imperial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 104, 71, 0.4);
+}
+
+.btn-imperial:active {
+    transform: translateY(0);
+}
+
+.btn-ornament-left,
+.btn-ornament-right {
+    color: var(--imperial-gold-light);
+    font-size: 12px;
+}
+
+.btn-ornament-left {
+    margin-right: 12px;
+}
+
+.btn-ornament-right {
+    margin-left: 12px;
+}
+
+/* Mensagem de autenticação */
+.auth-message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+    display: none;
+}
+
+.auth-message.error {
+    display: block;
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    color: #c82333;
+}
+
+.auth-message.success {
+    display: block;
+    background: rgba(40, 167, 69, 0.1);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    color: #1e7e34;
+}
+
+/* Rodapé */
+.auth-footer {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.imperial-motto {
+    font-family: var(--font-imperial);
+    font-size: 14px;
+    color: var(--imperial-blue);
+    letter-spacing: 2px;
+}
+
+.imperial-motto i {
+    color: var(--imperial-gold);
+    font-size: 10px;
+    margin: 0 8px;
+}
+
+/* ===== PAINEL ADMINISTRATIVO ===== */
+.admin-panel {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar main";
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 70px 1fr;
+    min-height: 100vh;
+}
+
+.admin-panel.hidden {
+    display: none;
+}
+
+/* Cabeçalho */
+.admin-header {
+    grid-area: header;
+    background: linear-gradient(135deg, 
+        var(--imperial-blue) 0%, 
+        #003d8f 100%
+    );
+    border-bottom: 3px solid var(--imperial-gold);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    height: 100%;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-imperial {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-imperial i {
+    font-size: 28px;
+    color: var(--imperial-gold);
+}
+
+.logo-imperial h1 {
+    font-family: var(--font-imperial);
+    font-size: 24px;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-family: var(--font-text);
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+.user-info i {
+    color: var(--imperial-gold);
+}
+
+.btn-logout {
+    padding: 10px 20px;
+    background: var(--imperial-bordeaux);
+    color: white;
+    border: 1px solid var(--imperial-gold);
+    border-radius: 6px;
+    font-family: var(--font-text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: #8b3a43;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Sidebar */
+.sidebar {
+    grid-area: sidebar;
+    background: linear-gradient(180deg, 
+        var(--dark-wood) 0%, 
+        var(--dark-leather) 100%
+    );
+    border-right: 3px solid var(--imperial-gold);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+    font-family: var(--font-imperial);
+    color: var(--imperial-gold);
+    font-size: 18px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    flex: 1;
+}
+
+.menu-item {
+    padding: 15px 25px;
+    color: var(--parchment);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: var(--font-text);
+    font-size: 16px;
+    border-left: 3px solid transparent;
+}
+
+.menu-item i {
+    font-size: 18px;
+    color: var(--imperial-gold);
+    width: 20px;
+}
+
+.menu-item:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-left-color: var(--imperial-gold);
+    padding-left: 30px;
+}
+
+.menu-item.active {
+    background: rgba(212, 175, 55, 0.2);
+    border-left-color: var(--imperial-gold);
+    color: white;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 2px solid rgba(212, 175, 55, 0.3);
+    margin-top: 20px;
+}
+
+.version-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--parchment-dark);
+    font-size: 12px;
+    font-style: italic;
+}
+
+.version-info i {
+    color: var(--imperial-gold);
+}
+
+/* Conteúdo Principal */
+.main-content {
+    grid-area: main;
+    padding: 40px;
+    overflow-y: auto;
+    max-height: calc(100vh - 70px);
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h2 {
+    font-family: var(--font-imperial);
+    color: var(--imperial-blue);
+    font-size: 28px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-header h2 i {
+    color: var(--imperial-gold);
+}
+
+.section-subtitle {
+    color: var(--dark-leather);
+    font-style: italic;
+    margin-top: 8px;
+}
+
+/* Grid de estatísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    border: 2px solid var(--imperial-gold);
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, 
+        var(--imperial-green) 0%, 
+        #008856 100%
+    );
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon i {
+    font-size: 28px;
+    color: var(--imperial-gold-light);
+}
+
+.stat-content h3 {
+    font-family: var(--font-text);
+    font-size: 14px;
+    color: var(--dark-leather);
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-family: var(--font-imperial);
+    font-size: 32px;
+    color: var(--imperial-blue);
+    font-weight: bold;
+}
+
+/* Avisos imperiais */
+.imperial-notice {
+    background: linear-gradient(135deg, 
+        rgba(212, 175, 55, 0.1) 0%, 
+        rgba(212, 175, 55, 0.05) 100%
+    );
+    border: 2px solid var(--imperial-gold);
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.imperial-notice i {
+    font-size: 32px;
+    color: var(--imperial-gold);
+    flex-shrink: 0;
+}
+
+.imperial-notice p {
+    font-family: var(--font-text);
+    font-size: 16px;
+    color: var(--dark-leather);
+    line-height: 1.6;
+}
+
+/* Botões */
+.btn-add {
+    padding: 12px 24px;
+    font-size: 14px;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Tabelas */
+.table-container {
+    background: white;
+    border: 2px solid var(--imperial-gold);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.imperial-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.imperial-table thead {
+    background: linear-gradient(135deg, 
+        var(--imperial-blue) 0%, 
+        #003d8f 100%
+    );
+}
+
+.imperial-table th {
+    padding: 18px;
+    text-align: left;
+    font-family: var(--font-imperial);
+    color: white;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--imperial-gold);
+}
+
+.imperial-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    font-family: var(--font-text);
+    color: var(--dark-ink);
+}
+
+.imperial-table tbody tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.empty-state {
+    text-align: center !important;
+    padding: 60px 20px !important;
+    color: var(--dark-leather) !important;
+}
+
+.empty-state i {
+    font-size: 48px;
+    color: var(--imperial-gold);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    font-style: italic;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 1024px) {
+    .admin-panel {
+        grid-template-columns: 250px 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-panel {
+        grid-template-areas:
+            "header"
+            "main";
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 70px;
+        height: calc(100vh - 70px);
+        z-index: 999;
+        transition: left 0.3s ease;
+    }
+    
+    .sidebar.active {
+        left: 0;
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
